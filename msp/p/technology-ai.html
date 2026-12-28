@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample MSP · Technology &amp; AI Adoption</title>
+<style>
+
+
+:root {
+  --accent:#FB5B4E; --accent-active:#E8402F; --accent-deep:#C5331F; --accent-tint:#FFEDE9; --accent-tint-2:#FFF6F4;
+  --accent-ink:#7A2417; --on-accent:#FFFFFF;
+  --ink:#221F1D; --ink-2:#322E2B; --body:#4A4642; --muted:#847E78; --muted-soft:#A8A29B; --line:#EAE6E0; --line-2:#D9D3CB;
+  --canvas:#FFFFFF; --surface:#FAF8F5; --surface-2:#F2EFEA;
+  --verified:#1F8A5B; --verified-tint:#E6F4EC; --signal:#3B6FE8; --caution:#E8A33D; --caution-tint:#FBEFD4; --error:#C5331F;
+  --font-sans:"DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono:"DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-pill:999px;
+  --shadow:0 1px 0 rgba(34,31,29,.02), 0 2px 8px rgba(34,31,29,.05), 0 10px 24px -12px rgba(34,31,29,.14);
+  --shadow-soft:0 2px 10px rgba(34,31,29,.05);
+  --ease-out:cubic-bezier(0.22,0.61,0.36,1);
+}
+.prelim{margin:14px 0 0;padding:10px 14px;border:1px solid var(--coral);border-radius:10px;background:var(--surface-2);font-size:13px;line-height:1.45}
+:root{color-scheme:light;
+ --bg:#f4f1eb;--surface:#fff;--surface-2:#f3efe8;--canvas:#faf8f4;--ink:#1f1c1a;--ink-2:#4a4541;--muted:#77716a;
+ --line:#e4ded4;--line-2:#d3ccc0;--coral:#ff5b50;--coral-ink:#b8392f;--coral-pale:#fbe9e6;
+ --good:#2f7a4a;--good-bg:#e3f1e7;--info:#2f5e9a;--info-bg:#e4ecf6;--warn:#8f5d06;--warn-bg:#f8edd3;--grid:#e9e3d9;
+ --shadow:0 1px 2px #1f1c1a0d,0 2px 8px #1f1c1a0a;--shadow-lg:0 2px 4px #1f1c1a0f,0 10px 28px #1f1c1a17;--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+ --bg:#141312;--surface:#1e1c1a;--surface-2:#262320;--canvas:#191715;--ink:#f1ece4;--ink-2:#d2cbc1;--muted:#a19a90;
+ --line:#35312d;--line-2:#45403a;--coral:#ff6b61;--coral-ink:#ff9087;--coral-pale:#3a2522;--good:#7bc48e;--good-bg:#1d3325;
+ --info:#8ab4ec;--info-bg:#1c2a3b;--warn:#e3b04b;--warn-bg:#3a2e14;--grid:#27231f;--shadow:0 1px 2px #0000004d;--shadow-lg:0 8px 28px #00000073}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141312;--surface:#1e1c1a;--surface-2:#262320;--canvas:#191715;--ink:#f1ece4;--ink-2:#d2cbc1;
+ --muted:#a19a90;--line:#35312d;--line-2:#45403a;--coral:#ff6b61;--coral-ink:#ff9087;--coral-pale:#3a2522;--good:#7bc48e;--good-bg:#1d3325;
+ --info:#8ab4ec;--info-bg:#1c2a3b;--warn:#e3b04b;--warn-bg:#3a2e14;--grid:#27231f;--shadow:0 1px 2px #0000004d;--shadow-lg:0 8px 28px #00000073}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--font-sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.015em;color:var(--ink)}
+h1{font-size:34px;font-weight:600;line-height:1.1}
+h2{font-size:18px;font-weight:600}
+h3{font-size:14px;font-weight:600}
+p{margin:0;text-wrap:pretty}
+b{font-weight:600}
+.dot{color:var(--coral)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+main.wrap{display:flex;flex-direction:column;gap:20px;padding-bottom:72px}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-top:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.wordmark{font-weight:600;font-size:24px;letter-spacing:-0.02em;color:var(--ink)}
+.spacer{flex:1}
+.tagline{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-ink)}
+.eyebrow,.label{font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.intro{display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.lede{color:var(--ink-2);max-width:78ch;font-size:15.5px}
+.privacy{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--good-bg);color:var(--good);border-radius:999px;
+ padding:4px 12px 4px 10px;font-size:12.5px;font-weight:500}
+.privacy.named{background:var(--warn-bg);color:var(--warn)}
+.privacy .meta{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-left:6px}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px;min-width:0;
+ display:flex;flex-direction:column;gap:14px}
+.card>h2+.sub,.card .sub{color:var(--ink-2);margin-top:-8px}
+.sub{color:var(--ink-2);font-size:14px}
+.hint{color:var(--muted);font-size:12.5px}
+.panel{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+section{display:flex;flex-direction:column;gap:12px}
+.section-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+/* stats grid (reference .stats) */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--surface);border:1px solid var(--line);
+ border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.stat{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-right:-1px;margin-bottom:-1px;
+ display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat .value{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat .value small{font-size:13px;font-weight:400;color:var(--muted);margin-left:3px;letter-spacing:0}
+.stat .delta{font-size:12.5px;color:var(--muted)}
+.stat .delta.good{color:var(--good)} .stat .delta.bad{color:var(--coral-ink)}
+.stat .note{font-size:12px;color:var(--muted)}
+.stat .spark{margin-top:auto;padding-top:6px;max-width:170px}
+/* tabs (reference .tabs) */
+.tabs{display:flex;gap:4px;padding:5px;background:color-mix(in oklab,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:12px;
+ box-shadow:var(--shadow);flex-wrap:wrap}
+.tab{font:inherit;font-weight:500;color:var(--muted);background:none;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tab .n{font-family:var(--font-mono);font-size:11.5px;margin-left:6px;opacity:.75}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{font-family:var(--font-sans);fill:var(--muted);font-size:12px}
+svg .v{fill:var(--ink);font-weight:500}
+.chart{width:100%;overflow:visible}
+/* tables (reference .tbl) */
+.tablewrap{border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+thead th{background:var(--surface-2);color:var(--muted);white-space:nowrap;font-size:11.5px;font-weight:600}
+tbody tr:last-child>*{border-bottom:0}
+td{color:var(--ink)} td.muted,.muted{color:var(--muted)}
+.up{color:var(--good)} .down{color:var(--coral-ink)} .flat{color:var(--muted)}
+/* track bars (reference .bars / .toppairs) */
+.bars{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l n" "b b";gap:3px 8px;padding:6px 8px;border-radius:8px;font-size:12.5px}
+.bars li:hover{background:var(--surface)}
+.bars .l{grid-area:l;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .n{grid-area:n;color:var(--ink-2);white-space:nowrap} .bars .n b{color:var(--ink)} .bars .n small{color:var(--muted);font-size:11px}
+.bars .t{grid-area:b;position:relative;height:5px;background:var(--line);border-radius:999px}
+.bars .t span{position:absolute;left:0;top:0;bottom:0;background:var(--coral);border-radius:999px}
+.bars .t i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:1px}
+.tag{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:11px;font-weight:600;letter-spacing:.03em;border-radius:6px;padding:2px 7px;
+ background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.tag.watch{background:var(--coral-pale);color:var(--coral-ink);border-color:transparent}
+.tag.good{background:var(--good-bg);color:var(--good);border-color:transparent}
+.tag.caveat{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.tag.t-rpa{background:#e2f3ec;color:#168f65;border-color:transparent}
+.tag.t-ai{background:#eeecfb;color:#4a3aa7;border-color:transparent}
+.tag.t-int{background:#e4ecf6;color:#2f5e9a;border-color:transparent}
+.tag.t-cfg{background:#f8edd3;color:#8f5d06;border-color:transparent}
+.tag.t-person{background:#fbe9e6;color:#b8392f;border-color:transparent}
+.tag.t-coord,.tag.t-review{background:var(--surface-2);color:var(--muted)}
+.tag.t-review{border-style:dashed}
+.viz-row{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;align-items:stretch}
+@media (max-width:980px){.viz-row{grid-template-columns:minmax(0,1fr)}}
+.flowbox{border:1px solid var(--line);background:var(--canvas);border-radius:10px;overflow:hidden}
+.flowbox svg{display:block}
+.sidepanel{gap:6px}
+.sidepanel .bars li{grid-template-areas:"l n" "b b"}
+.sidepanel .bars .l{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ico{display:inline-flex;flex:none;line-height:0} .ico svg{width:100%;height:100%;display:block}
+.netmap .edge,.netmap .badge{transition:opacity .15s}
+.netmap.focus .badge{opacity:.15} .netmap.focus .badge.on{opacity:1}
+.netmap.focus .edge{opacity:.08} .netmap.focus .edge.on{opacity:.95}
+.netmap .node{cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 9px;font-size:12px;color:var(--ink-2)}
+.chip b{color:var(--ink);font-weight:600}
+.arrow{color:var(--muted)}
+.rcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.rcard{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.rcard .meta{font-size:12px;color:var(--muted)}
+td.fix{text-align:left;white-space:normal;min-width:260px;color:var(--ink-2)}
+td .tag{white-space:nowrap}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.notes li{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.notes li:first-child{border-top:0}
+.notes .tag{justify-content:center;margin-top:1px}
+/* executive summary (reference hero + story) */
+.exec .story{border-left:3px solid var(--coral);background:linear-gradient(90deg,var(--coral-pale),transparent 70%);border-radius:0 8px 8px 0;
+ padding:8px 0 8px 14px;max-width:96ch}
+.exec .story p{font-size:16px;line-height:1.55;color:var(--ink)}
+.xs{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.xs>div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.xs h3{margin-bottom:6px}
+.xs-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;color:var(--ink-2);font-size:13.5px}
+.xs ol.xs-list{padding-left:0;list-style:none;counter-reset:a}
+.xs ol.xs-list li{display:grid;grid-template-columns:18px 1fr;gap:8px;counter-increment:a}
+.xs ol.xs-list li::before{content:counter(a);width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:10px;
+ font-weight:600;display:grid;place-items:center;margin-top:2px}
+.caption{color:var(--ink-2);font-size:13px}
+.readnums{margin-top:2px}
+.readnums summary{cursor:pointer;color:var(--coral-ink);font-size:12.5px;font-weight:500;width:max-content;list-style:none}
+.readnums summary::before{content:"▸ ";} .readnums[open] summary::before{content:"▾ ";}
+.readnums[open] summary{margin-bottom:10px}
+.readnums td:last-child{text-align:left;white-space:normal;color:var(--ink-2);min-width:280px}
+.ev{display:inline-block;font:600 9.5px/1.5 var(--font-mono);letter-spacing:.06em;text-transform:none;border-radius:999px;
+ padding:0 7px;margin-left:4px;vertical-align:1px;cursor:help}
+.ev-m{background:var(--info-bg);color:var(--info)} .ev-d{background:var(--good-bg);color:var(--good)}
+.ev-a{background:var(--warn-bg);color:var(--warn)} .ev-h{background:#eeecfb;color:#4a3aa7}
+:root[data-theme=dark] .ev-h{background:#2a2645;color:#b9afff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ev-h{background:#2a2645;color:#b9afff}}
+.evlegend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.evpair{display:inline-flex;align-items:center;gap:4px}
+.setnav{display:flex;flex-wrap:wrap;gap:2px;margin-left:18px}
+.setnav a{font-size:13px;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:7px}
+.setnav a:hover{color:var(--ink);background:var(--surface-2)}
+.setnav a[aria-current]{color:var(--ink);background:var(--surface);box-shadow:var(--shadow);font-weight:500}
+@media (max-width:760px){.top .wrap{flex-wrap:wrap}.setnav{order:3;width:100%;margin:6px 0 0}}
+.finding{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.finding:first-child{border-top:0}
+.finding .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:600}
+.finding h3{font-size:15px;margin-bottom:3px} .finding p{color:var(--ink-2);font-size:13.5px}
+.finding a{color:var(--coral-ink);font-size:12.5px;text-decoration:none;font-weight:500}
+.rcard2{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);
+ border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px}
+.rcard2:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg)} .rcard2 b{font-size:15px} .rcard2 span{color:var(--ink-2);font-size:13px}
+.cannot li{margin-bottom:6px}
+@media print{.setnav{display:none}}
+.linkbtn{background:none;border:none;color:var(--coral-ink);font:500 12.5px var(--font-sans);cursor:pointer;padding:0;align-self:flex-start}
+.hidden{display:none!important}
+.heat{border-collapse:separate;border-spacing:3px}
+.heat td{text-align:center;padding:0;border:0;border-radius:6px;height:34px;min-width:40px;font-size:12.5px;font-weight:600}
+.heat th{text-align:center;background:none;border:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em}
+.heat-wrap{border:0}
+.foot{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.foot .cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.foot h3{font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.foot p+p{margin-top:6px}
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:8px 11px;
+ border-radius:8px;box-shadow:var(--shadow-lg);max-width:280px;opacity:0;transition:opacity .1s}
+@media (max-width:600px){.wrap{padding:0 16px}h1{font-size:26px}.notes li{grid-template-columns:1fr}}
+@media print{.tabs,.linkbtn{display:none}.card,.stats{box-shadow:none;break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* on-this-page rail (long pages); the content column keeps its 1320px-page width once the viewport allows */
+.railpage .wrap{max-width:1568px}
+main.railed>.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+main.railed>.pagenav{display:none}
+h2[id]{scroll-margin-top:36px}
+.pagejump{display:flex;align-items:center;gap:10px;padding-top:14px}
+.pagejump select{flex:1;min-width:0;max-width:420px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);
+ border:1px solid var(--line-2);border-radius:8px;padding:6px 10px}
+.pagenav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:14px 4px 14px 0;font-size:13px}
+.pagenav>.label{margin:0 0 8px 10px}
+.pagenav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.pagenav a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0;line-height:1.35}
+.pagenav a:hover{color:var(--ink);background:var(--surface-2)}
+.pagenav a[aria-current]{color:var(--ink);border-left-color:var(--coral);background:var(--surface);font-weight:500}
+.pagenav .pn-3 a{padding-left:22px;font-size:12.5px}
+.pagenav .pn-gt{font:600 10.5px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px 10px}
+.pagenav>.label+.pn-group .pn-gt{margin-top:0}
+@media (min-width:1100px){main.railed{flex-direction:row;align-items:flex-start;gap:28px}
+ main.railed>.pagenav{display:block;flex:0 0 220px}main.railed>.col{flex:1}.pagejump{display:none}}
+@media print{.pagenav,.pagejump{display:none!important}}
+</style><script>
+(function(){
+  var st=document.createElement('style');st.textContent='nav.setnav{display:none !important}';document.head.appendChild(st);
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+    var m=h.match(/^([a-z0-9-]+\.html)(#.*)?$/i);if(m){e.preventDefault();parent.postMessage({type:'nav',page:m[1],hash:m[2]||''},'*');}});
+})();
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"></head>
+<body class="railpage">
+<header class="top"><div class="wrap"><span class="wordmark">Barry<span class="dot">.</span></span><nav class="setnav" aria-label="Report set"><a href="index.html">Briefing</a><a href="service-rhythm.html">Service rhythm</a><a href="capacity.html">Capacity</a><a href="technology-ai.html" aria-current=page>Technology &amp; AI</a><a href="automation.html">Process discovery</a></nav><span class="spacer"></span>
+<span class="tagline">Workforce intelligence</span></div></header>
+<main class="wrap railed"><nav class="pagenav" aria-label="On this page"><div class="label">On this page</div><ul><li class="pn-2"><a href="#ai-assistants-in-use">AI assistants in use</a></li><li class="pn-2"><a href="#by-week">By week</a></li><li class="pn-2"><a href="#business-systems-in-use">Business systems in use</a></li><li class="pn-2"><a href="#what-changed">What changed</a></li></ul></nav><div class="col"><label class="pagejump"><span class="label">Jump to</span><select><option value="">Choose a section…</option><option value="ai-assistants-in-use">AI assistants in use</option><option value="by-week">By week</option><option value="business-systems-in-use">Business systems in use</option><option value="what-changed">What changed</option></select></label>
+<div class="prelim"><b>Preliminary baseline.</b> Groups are inferred from the systems people use, pending a roster; 4 full weeks of data is a baseline, not a trend; outcomes (tickets, SLAs, billable hours) are not connected yet. Read every week-over-week change as context, not as a trend.</div>
+<div class="intro"><div class="eyebrow">Sample report · Anonymized data · Managed IT services · Technology & AI adoption</div><h1>64% of active people used AI tools last week, across 4 products (4 with 3+ people)</h1><p class="lede">Which AI assistants and business systems people actually use, how many people use each, and how much time goes to signing in. Week 4, compared with Week 3.</p>
+<span class="privacy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+This report is aggregated: individuals are never on display, and every group, bar and pair covers 3+ people. Barry itself raises individual, evidence-backed candidates for managers to review; only their counts appear here.
+<span class="meta">Team level · 55 people active in week 4 · 3+ per group</span></span><div class="evlegend"><span>Every figure carries its evidence:</span><span class="evpair"><span class="ev ev-m" tabindex="0" data-tip="Counted directly from events">Measured</span> <span class="hint">counted directly from events</span></span><span class="evpair"><span class="ev ev-d" tabindex="0" data-tip="Computed from measured events by a documented rule (see How to read this)">Derived</span> <span class="hint">computed from measured events by a documented rule</span></span><span class="evpair"><span class="ev ev-a" tabindex="0" data-tip="A planning input that is not in the data; always shown as a range">Assumed</span> <span class="hint">a planning input that is not in the data; always shown as a range</span></span><span class="evpair"><span class="ev ev-h" tabindex="0" data-tip="An interpretation to confirm with the people who do the work">Hypothesis</span> <span class="hint">an interpretation to confirm with the people who do the work</span></span></div></div>
+<section class="card exec"><div class="eyebrow" style="color:var(--coral-ink)">Executive summary</div><div class="story"><p><b>64%</b> of active people use AI tools weekly, across 4 assistants, and 18 use more than one. The decisions now are which assistant to standardize on, how client data is protected in them, and whether the paid ticket-AI tool is earning its place.</p></div><div class="grid xs"><div><h3><span class="tag good">What&#x27;s working</span></h3><ul class="xs-list"><li><span>AI use held steady at 35 people (previous week 36); the share of active people moved to 64% because 61 → 55 people were active, not because more people use AI.</span></li></ul></div><div><h3><span class="tag watch">What to watch</span></h3><ul class="xs-list"><li><span>18 people use two or more AI assistants: overlapping spend, and a question of which tools are approved for client data.</span></li></ul></div><div><h3><span class="tag">Recommended actions</span></h3><ol class="xs-list"><li><span>Set the standard AI assistant for technicians (Microsoft Copilot is already the most used) and confirm the acceptable-use policy for client data in the others. For an MSP that is a compliance question as much as a spend question.</span></li><li><span>Ask the service manager how the ticket AI tool is used before renewal: activity data shows when its panel is open, not whether its suggestions are used, so its value is a question for the people who use it.</span></li><li><span>Cut sign-in friction with SSO and longer sessions for ConnectWise, IT Glue and admin portals: up to 51 hours a month across the team at current rates (all time on sign-in pages, so an upper bound; the draft automation estimate is smaller because it covers only patterns shared by 3+ people).</span></li><li><span>Share licence counts per system so this report can show seats paid against people active.</span></li></ol></div></div></section>
+<section><div class="label">Headline measures · week 4</div><div class="stats"><div class="stat"><div class="label">AI adoption <span class="ev ev-d" tabindex="0" data-tip="Computed from measured events by a documented rule (see How to read this)">Derived</span></div><div class="value">64<small>%</small></div><div class="delta good">▲ 4.6 pts vs Week 3</div><div class="note">35 of 55 active people, 10+ minutes in the week (36 of 61 the week before)</div><div class="spark"><svg class="chart" viewBox="0 0 170 42" role="img" aria-label="Weekly trend"><g class="hit" data-tip="&lt;b&gt;Week 1&lt;/b&gt;&lt;br&gt;68% of active people" tabindex="0"><rect x="0.0" y="0" width="24.4" height="26" fill="transparent"/><path d="M0.0,26.0 V6.312266666666666 Q0.0,2.312266666666666 4.0,2.312266666666666 H20.4 Q24.4,2.312266666666666 24.4,6.312266666666666 V26.0 Z" fill="var(--line-2)"/></g><text x="12.2" y="39" text-anchor="middle" font-size="11">Wk 1</text><g class="hit" data-tip="&lt;b&gt;Week 2&lt;/b&gt;&lt;br&gt;75% of active people" tabindex="0"><rect x="36.4" y="0" width="24.4" height="26" fill="transparent"/><path d="M36.4,26.0 V4.0 Q36.4,0.0 40.4,0.0 H56.8 Q60.8,0.0 60.8,4.0 V26.0 Z" fill="var(--line-2)"/></g><text x="48.6" y="39" text-anchor="middle" font-size="11">Wk 2</text><g class="hit" data-tip="&lt;b&gt;Week 3&lt;/b&gt;&lt;br&gt;59% of active people" tabindex="0"><rect x="72.8" y="0" width="24.4" height="26" fill="transparent"/><path d="M72.8,26.0 V9.539733333333334 Q72.8,5.539733333333334 76.8,5.539733333333334 H93.19999999999999 Q97.19999999999999,5.539733333333334 97.19999999999999,9.539733333333334 V26.0 Z" fill="var(--line-2)"/></g><text x="85.0" y="39" text-anchor="middle" font-size="11">Wk 3</text><g class="hit" data-tip="&lt;b&gt;Week 4&lt;/b&gt;&lt;br&gt;64% of active people" tabindex="0"><rect x="109.2" y="0" width="24.4" height="26" fill="transparent"/><path d="M109.19999999999999,26.0 V7.938133333333337 Q109.19999999999999,3.9381333333333366 113.19999999999999,3.9381333333333366 H129.6 Q133.6,3.9381333333333366 133.6,7.938133333333337 V26.0 Z" fill="var(--coral)"/></g><text x="121.4" y="39" text-anchor="middle" font-size="11">Wk 4</text><g class="hit" data-tip="&lt;b&gt;Week 5 (partial)&lt;/b&gt;&lt;br&gt;46% of active people" tabindex="0"><rect x="145.6" y="0" width="24.4" height="26" fill="transparent"/><path d="M145.6,26.0 V14.188533333333334 Q145.6,10.188533333333334 149.6,10.188533333333334 H166.0 Q170.0,10.188533333333334 170.0,14.188533333333334 V26.0 Z" fill="var(--surface-2)" stroke="var(--line-2)" stroke-dasharray="3 2"/></g><text x="157.8" y="39" text-anchor="middle" font-size="11">Wk 5</text></svg></div></div><div class="stat"><div class="label">AI minutes per user <span class="ev ev-d" tabindex="0" data-tip="Computed from measured events by a documented rule (see How to read this)">Derived</span></div><div class="value">125<small>min/wk</small></div><div class="delta flat">Flat vs Week 3</div><div class="note">Per full week of presence · mean per user; median user 70 min</div><div class="spark"><svg class="chart" viewBox="0 0 170 42" role="img" aria-label="Weekly trend"><g class="hit" data-tip="&lt;b&gt;Week 1&lt;/b&gt;&lt;br&gt;115 minutes per user, per full week" tabindex="0"><rect x="0.0" y="0" width="24.4" height="26" fill="transparent"/><path d="M0.0,26.0 V6.269841269841269 Q0.0,2.269841269841269 4.0,2.269841269841269 H20.4 Q24.4,2.269841269841269 24.4,6.269841269841269 V26.0 Z" fill="var(--line-2)"/></g><text x="12.2" y="39" text-anchor="middle" font-size="11">Wk 1</text><g class="hit" data-tip="&lt;b&gt;Week 2&lt;/b&gt;&lt;br&gt;105 minutes per user, per full week" tabindex="0"><rect x="36.4" y="0" width="24.4" height="26" fill="transparent"/><path d="M36.4,26.0 V8.333333333333332 Q36.4,4.333333333333332 40.4,4.333333333333332 H56.8 Q60.8,4.333333333333332 60.8,8.333333333333332 V26.0 Z" fill="var(--line-2)"/></g><text x="48.6" y="39" text-anchor="middle" font-size="11">Wk 2</text><g class="hit" data-tip="&lt;b&gt;Week 3&lt;/b&gt;&lt;br&gt;126 minutes per user, per full week" tabindex="0"><rect x="72.8" y="0" width="24.4" height="26" fill="transparent"/><path d="M72.8,26.0 V4.0 Q72.8,0.0 76.8,0.0 H93.19999999999999 Q97.19999999999999,0.0 97.19999999999999,4.0 V26.0 Z" fill="var(--line-2)"/></g><text x="85.0" y="39" text-anchor="middle" font-size="11">Wk 3</text><g class="hit" data-tip="&lt;b&gt;Week 4&lt;/b&gt;&lt;br&gt;125 minutes per user, per full week" tabindex="0"><rect x="109.2" y="0" width="24.4" height="26" fill="transparent"/><path d="M109.19999999999999,26.0 V4.206349206349206 Q109.19999999999999,0.20634920634920562 113.19999999999999,0.20634920634920562 H129.6 Q133.6,0.20634920634920562 133.6,4.206349206349206 V26.0 Z" fill="var(--coral)"/></g><text x="121.4" y="39" text-anchor="middle" font-size="11">Wk 4</text><g class="hit" data-tip="&lt;b&gt;Week 5 (partial)&lt;/b&gt;&lt;br&gt;112 minutes per user, per full week" tabindex="0"><rect x="145.6" y="0" width="24.4" height="26" fill="transparent"/><path d="M145.6,26.0 V6.888888888888889 Q145.6,2.8888888888888893 149.6,2.8888888888888893 H166.0 Q170.0,2.8888888888888893 170.0,6.888888888888889 V26.0 Z" fill="var(--surface-2)" stroke="var(--line-2)" stroke-dasharray="3 2"/></g><text x="157.8" y="39" text-anchor="middle" font-size="11">Wk 5</text></svg></div></div><div class="stat"><div class="label">Using 2+ AI tools <span class="ev ev-d" tabindex="0" data-tip="Computed from measured events by a documented rule (see How to read this)">Derived</span></div><div class="value">18<small>people</small></div><div class="delta flat">Flat vs Week 3</div><div class="note">5+ minutes in each of two or more assistants in the week</div><div class="spark"><svg class="chart" viewBox="0 0 170 42" role="img" aria-label="Weekly trend"><g class="hit" data-tip="&lt;b&gt;Week 1&lt;/b&gt;&lt;br&gt;24 people" tabindex="0"><rect x="0.0" y="0" width="24.4" height="26" fill="transparent"/><path d="M0.0,26.0 V4.0 Q0.0,0.0 4.0,0.0 H20.4 Q24.4,0.0 24.4,4.0 V26.0 Z" fill="var(--line-2)"/></g><text x="12.2" y="39" text-anchor="middle" font-size="11">Wk 1</text><g class="hit" data-tip="&lt;b&gt;Week 2&lt;/b&gt;&lt;br&gt;20 people" tabindex="0"><rect x="36.4" y="0" width="24.4" height="26" fill="transparent"/><path d="M36.4,26.0 V8.333333333333332 Q36.4,4.333333333333332 40.4,4.333333333333332 H56.8 Q60.8,4.333333333333332 60.8,8.333333333333332 V26.0 Z" fill="var(--line-2)"/></g><text x="48.6" y="39" text-anchor="middle" font-size="11">Wk 2</text><g class="hit" data-tip="&lt;b&gt;Week 3&lt;/b&gt;&lt;br&gt;18 people" tabindex="0"><rect x="72.8" y="0" width="24.4" height="26" fill="transparent"/><path d="M72.8,26.0 V10.5 Q72.8,6.5 76.8,6.5 H93.19999999999999 Q97.19999999999999,6.5 97.19999999999999,10.5 V26.0 Z" fill="var(--line-2)"/></g><text x="85.0" y="39" text-anchor="middle" font-size="11">Wk 3</text><g class="hit" data-tip="&lt;b&gt;Week 4&lt;/b&gt;&lt;br&gt;18 people" tabindex="0"><rect x="109.2" y="0" width="24.4" height="26" fill="transparent"/><path d="M109.19999999999999,26.0 V10.5 Q109.19999999999999,6.5 113.19999999999999,6.5 H129.6 Q133.6,6.5 133.6,10.5 V26.0 Z" fill="var(--coral)"/></g><text x="121.4" y="39" text-anchor="middle" font-size="11">Wk 4</text><g class="hit" data-tip="&lt;b&gt;Week 5 (partial)&lt;/b&gt;&lt;br&gt;8 people" tabindex="0"><rect x="145.6" y="0" width="24.4" height="26" fill="transparent"/><path d="M145.6,26.0 V21.333333333333336 Q145.6,17.333333333333336 149.6,17.333333333333336 H166.0 Q170.0,17.333333333333336 170.0,21.333333333333336 V26.0 Z" fill="var(--surface-2)" stroke="var(--line-2)" stroke-dasharray="3 2"/></g><text x="157.8" y="39" text-anchor="middle" font-size="11">Wk 5</text></svg></div></div><div class="stat"><div class="label">Sign-in time per person <span class="ev ev-d" tabindex="0" data-tip="Computed from measured events by a documented rule (see How to read this)">Derived</span></div><div class="value">17<small>min/wk</small></div><div class="delta good">▼ 14% vs Week 3</div><div class="note">Per full week of presence. Broad definition: sign-in, MFA and account pages, including prompts inside other apps, so an upper bound</div><div class="spark"><svg class="chart" viewBox="0 0 170 42" role="img" aria-label="Weekly trend"><g class="hit" data-tip="&lt;b&gt;Week 1&lt;/b&gt;&lt;br&gt;20 minutes per person" tabindex="0"><rect x="0.0" y="0" width="24.4" height="26" fill="transparent"/><path d="M0.0,26.0 V5.464788732394364 Q0.0,1.4647887323943642 4.0,1.4647887323943642 H20.4 Q24.4,1.4647887323943642 24.4,5.464788732394364 V26.0 Z" fill="var(--line-2)"/></g><text x="12.2" y="39" text-anchor="middle" font-size="11">Wk 1</text><g class="hit" data-tip="&lt;b&gt;Week 2&lt;/b&gt;&lt;br&gt;21 minutes per person" tabindex="0"><rect x="36.4" y="0" width="24.4" height="26" fill="transparent"/><path d="M36.4,26.0 V4.0 Q36.4,0.0 40.4,0.0 H56.8 Q60.8,0.0 60.8,4.0 V26.0 Z" fill="var(--line-2)"/></g><text x="48.6" y="39" text-anchor="middle" font-size="11">Wk 2</text><g class="hit" data-tip="&lt;b&gt;Week 3&lt;/b&gt;&lt;br&gt;19 minutes per person" tabindex="0"><rect x="72.8" y="0" width="24.4" height="26" fill="transparent"/><path d="M72.8,26.0 V6.31924882629108 Q72.8,2.31924882629108 76.8,2.31924882629108 H93.19999999999999 Q97.19999999999999,2.31924882629108 97.19999999999999,6.31924882629108 V26.0 Z" fill="var(--line-2)"/></g><text x="85.0" y="39" text-anchor="middle" font-size="11">Wk 3</text><g class="hit" data-tip="&lt;b&gt;Week 4&lt;/b&gt;&lt;br&gt;17 minutes per person" tabindex="0"><rect x="109.2" y="0" width="24.4" height="26" fill="transparent"/><path d="M109.19999999999999,26.0 V9.737089201877932 Q109.19999999999999,5.737089201877932 113.19999999999999,5.737089201877932 H129.6 Q133.6,5.737089201877932 133.6,9.737089201877932 V26.0 Z" fill="var(--coral)"/></g><text x="121.4" y="39" text-anchor="middle" font-size="11">Wk 4</text><g class="hit" data-tip="&lt;b&gt;Week 5 (partial)&lt;/b&gt;&lt;br&gt;17 minutes per person" tabindex="0"><rect x="145.6" y="0" width="24.4" height="26" fill="transparent"/><path d="M145.6,26.0 V9.737089201877932 Q145.6,5.737089201877932 149.6,5.737089201877932 H166.0 Q170.0,5.737089201877932 170.0,9.737089201877932 V26.0 Z" fill="var(--surface-2)" stroke="var(--line-2)" stroke-dasharray="3 2"/></g><text x="157.8" y="39" text-anchor="middle" font-size="11">Wk 5</text></svg></div></div></div>
+<details class="readnums"><summary>How to read these numbers: team total vs typical person</summary><div class="tablewrap"><table><thead><tr><th>Measure</th><th>Team total (pooled)</th><th>Typical person (median)</th><th>Which to use</th></tr></thead><tbody><tr><td>AI minutes per user (per full week)</td><td>125 min (mean)</td><td>70 min</td><td>The mean is pulled up by a few heavy users; the median is a typical user's full week.</td></tr><tr><td>AI adoption</td><td>64%</td><td>–</td><td>A head-count (people with 10+ minutes), so there is no pooled vs typical difference.</td></tr></tbody></table></div></details></section>
+<section class="grid two">
+<div class="card"><h2 id="ai-assistants-in-use">AI assistants in use</h2><p class="sub">People using each tool for 5+ minutes in the week. The tick shows Week 3.
+Tools with fewer than 3 people show no bar.</p><div><div class="panel"><div class="label">People, Week 4 · <span style="text-transform:none;letter-spacing:0">tick and (bracket) = Week 3</span></div><ol class="bars"><li data-tip="<b>Microsoft Copilot</b><br>Week 4: 32 people, 87 min each<br>Week 3: 35 people" tabindex="0"><span class="l">Microsoft Copilot</span><span class="n"><b>32</b> <small>(35)</small></span><span class="t"><span style="width:91.4%"></span><i style="left:calc(100.0% - 1px)"></i></span></li><li data-tip="<b>Ticket AI tool</b><br>Week 4: 17 people, 57 min each<br>Week 3: 17 people" tabindex="0"><span class="l">Ticket AI tool</span><span class="n"><b>17</b> <small>(17)</small></span><span class="t"><span style="width:48.6%"></span><i style="left:calc(48.6% - 1px)"></i></span></li><li data-tip="<b>ChatGPT</b><br>Week 4: 7 people, 20 min each<br>Week 3: 8 people" tabindex="0"><span class="l">ChatGPT</span><span class="n"><b>7</b> <small>(8)</small></span><span class="t"><span style="width:20.0%"></span><i style="left:calc(22.9% - 1px)"></i></span></li><li data-tip="<b>Claude</b><br>Week 4: 4 people, 193 min each<br>Week 3: 5 people" tabindex="0"><span class="l">Claude</span><span class="n"><b>4</b> <small>(5)</small></span><span class="t"><span style="width:11.4%"></span><i style="left:calc(14.3% - 1px)"></i></span></li><li data-tip="<b>Gemini</b><br>Week 4: fewer than 3 people<br>Week 3: fewer than 3 people" tabindex="0"><span class="l">Gemini</span><span class="n"><small>fewer than 3</small></span><span class="t"></span></li></ol></div><div style="margin-top:10px"><button class="linkbtn" data-table-toggle="ai-t">Show table</button></div><div id="ai-t" class="hidden tablewrap" style="margin-top:10px"><div class="tablewrap"><table><thead><tr><th></th><th>People, Week 4</th><th>Week 3</th></tr></thead><tbody><tr><td>Microsoft Copilot</td><td>32</td><td>35</td></tr><tr><td>Ticket AI tool</td><td>17</td><td>17</td></tr><tr><td>ChatGPT</td><td>7</td><td>8</td></tr><tr><td>Claude</td><td>4</td><td>5</td></tr><tr><td>Gemini</td><td>fewer than 3 people</td><td>–</td></tr></tbody></table></div></div></div></div>
+<div class="card"><h2 id="by-week">By week</h2><p class="sub">People per tool each week, and minutes per user per full week in Week 4. "&lt;3" means used by fewer
+than 3 people that week; "–" means not seen that week.</p>
+<div class="tablewrap"><table><thead><tr><th>Tool</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5*</th><th>Min/user/wk</th></tr></thead><tbody><tr><td>Microsoft Copilot</td><td>33</td><td>31</td><td>35</td><td>32</td><td>24</td><td>87</td></tr><tr><td>Ticket AI tool</td><td>18</td><td>16</td><td>17</td><td>17</td><td>6</td><td>57</td></tr><tr><td>ChatGPT</td><td>10</td><td>12</td><td>8</td><td>7</td><td>5</td><td>20</td></tr><tr><td>Claude</td><td>7</td><td>6</td><td>5</td><td>4</td><td>&lt;3</td><td>193</td></tr><tr><td>Gemini</td><td>–</td><td>&lt;3</td><td>–</td><td>–</td><td>&lt;3</td><td>–</td></tr></tbody></table></div>
+<p class="sub" style="margin:8px 0 0;font-size:12px">* to date</p></div></section>
+<section class="card"><h2 id="business-systems-in-use">Business systems in use</h2><p class="sub">Distinct active people with at least one minute where the system was the main app,
+and minutes per person per full week of presence in Week 4. The AI assistants row uses this page's AI rule (any activity in the minute) so it matches the AI figures above.
+Add licence counts to see utilization.</p>
+<div class="tablewrap"><table><thead><tr><th>System</th><th>Week 3</th><th>Week 4</th><th>Change</th><th>Min / person / wk</th><th>Licences</th></tr></thead><tbody><tr><td>Microsoft Teams</td><td>58</td><td>52</td><td><span class="down">▼ 10%</span></td><td>252</td><td><span class="muted">add</span></td></tr><tr><td>ConnectWise Manage</td><td>52</td><td>44</td><td><span class="down">▼ 15%</span></td><td>224</td><td><span class="muted">add</span></td></tr><tr><td>AI assistants</td><td>53</td><td>47</td><td><span class="down">▼ 11%</span></td><td>106</td><td><span class="muted">add</span></td></tr><tr><td>Outlook</td><td>60</td><td>52</td><td><span class="down">▼ 13%</span></td><td>100</td><td><span class="muted">add</span></td></tr><tr><td>ScreenConnect</td><td>31</td><td>27</td><td><span class="down">▼ 13%</span></td><td>119</td><td><span class="muted">add</span></td></tr><tr><td>Excel</td><td>43</td><td>35</td><td><span class="down">▼ 19%</span></td><td>67</td><td><span class="muted">add</span></td></tr><tr><td>IT Glue</td><td>31</td><td>34</td><td><span class="flat">▲ 10%</span></td><td>44</td><td><span class="muted">add</span></td></tr><tr><td>Microsoft admin portals</td><td>40</td><td>33</td><td><span class="down">▼ 18%</span></td><td>40</td><td><span class="muted">add</span></td></tr><tr><td>Sign-in / MFA</td><td>57</td><td>50</td><td><span class="down">▼ 12%</span></td><td>17</td><td><span class="muted">add</span></td></tr><tr><td>SharePoint / OneDrive</td><td>44</td><td>39</td><td><span class="down">▼ 11%</span></td><td>16</td><td><span class="muted">add</span></td></tr><tr><td>Word</td><td>29</td><td>27</td><td><span class="flat">▼ 7%</span></td><td>16</td><td><span class="muted">add</span></td></tr><tr><td>CRM / LinkedIn</td><td>8</td><td>9</td><td><span class="up">▲ 12%</span></td><td>45</td><td><span class="muted">add</span></td></tr><tr><td>Training (LMS)</td><td>19</td><td>9</td><td><span class="down">▼ 53%</span></td><td>46</td><td><span class="muted">add</span></td></tr><tr><td>Notepad</td><td>23</td><td>20</td><td><span class="down">▼ 13%</span></td><td>19</td><td><span class="muted">add</span></td></tr><tr><td>OneNote</td><td>11</td><td>6</td><td><span class="down">▼ 45%</span></td><td>51</td><td><span class="muted">add</span></td></tr><tr><td>Distributor portals</td><td>9</td><td>7</td><td><span class="down">▼ 22%</span></td><td>47</td><td><span class="muted">add</span></td></tr></tbody></table></div></section>
+<section class="card"><h2 id="what-changed">What changed</h2><p class="sub">Week 4 compared with Week 3.</p><ul class="notes"><li><span class="tag info">Context</span><span>18 people used two or more AI assistants in the same week. Overlapping tools are a consolidation or standardization opportunity.</span></li><li><span class="tag info">Context</span><span>Add licence counts per system to turn head-count into utilization (seats paid vs people active).</span></li><li><span class="tag caveat">Caveat</span><span>AI use is growing and noisy week to week; review this report monthly. Week 1 has 4 weekdays; its weekly totals are scaled to 5 weekdays so weeks compare (head-counts are not).</span></li></ul></section>
+
+<footer class="foot"><div class="cols">
+<div><h3>How to read this</h3><p><b>AI tools</b>: Microsoft Copilot (web and desktop), ChatGPT, Claude, Gemini, Perplexity and the ticket AI tool, identified from the page or app in use; tools not seen in the window do not appear. One rule for AI minutes everywhere on this page: a minute counts toward a tool if there is any activity in it. An <b>AI user</b> has 10+ minutes in the week. <b>Adoption</b> divides by the active population (at least one day with 30+ active minutes), the same denominator as every other page.</p><p><b>Sign-in time</b>: minutes whose main screen is a sign-in, MFA or account-picker page, including MFA prompts shown inside IT Glue, ConnectWise and admin portals; narrower definitions give less, so treat it as an upper bound. An <b>AI tool in use</b> for the 2+ tools count needs 5+ minutes in the week. <b>Systems</b> count people with at least one active minute where the system was the main app; minutes per person and per user are per full week of presence.</p><p><b>People</b>: 66 people in scope (any activity) and 55 active (at least one day with 30+ active minutes) in the week shown; every figure rests on the active population unless it says otherwise. 34 of them were present a full week (active on all but at most 1 weekday of the week).</p><p><b>Averages</b>: team percentages are <i>pooled</i> (all minutes together, so busier people weigh more). The <i>median person</i> is shown alongside: each person's own figure first, then the middle value, reported only when 3+ people are behind it, each with 3+ days present in the week (fewer in a short week).</p><p><b>Per full week</b>: a per-person weekly figure (minutes per person or per user) is the group's minutes over the days its people were present, scaled to 5 days, so a week away or a late start does not read as low use. Weekly totals are not scaled. <b>Present a full week</b>: active on all but at most one weekday of the week.</p></div>
+<div><h3>Data coverage</h3><p>The first week was a partial one, so its totals are scaled to a full week; treat it as a baseline. Week 5 is a partial week and is shown for direction only; week-over-week changes compare the last two full weeks, Week 4 with Week 3.</p><p>Metrics describe captured desk activity (minutes with keyboard, mouse or navigation activity in
+business systems), never hours worked.</p></div>
+<div><h3>About this report</h3><p>Sample report: anonymized data from a managed IT services provider, with identifying details removed. It covers about four weeks; the workday is taken as 08:00–18:00. Work profiles
+are inferred from the systems people use, because roles and departments are not recorded in Barry for this organization.</p></div>
+</div></footer>
+</div></main><div id="tip" role="tooltip"></div><script>
+(function(){
+  var tip=document.getElementById('tip');
+  function show(e){var t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+    tip.innerHTML=t.getAttribute('data-tip');tip.style.opacity=1;
+    var x=e.clientX+14,y=e.clientY+14,w=tip.offsetWidth,h=tip.offsetHeight;
+    if(x+w>innerWidth-8)x=e.clientX-w-14; if(y+h>innerHeight-8)y=e.clientY-h-14;
+    tip.style.left=x+'px';tip.style.top=y+'px'}
+  document.addEventListener('mousemove',show);
+  document.addEventListener('focusin',function(e){var t=e.target.closest('[data-tip]');if(t){var r=t.getBoundingClientRect();
+    tip.innerHTML=t.getAttribute('data-tip');tip.style.opacity=1;tip.style.left=(r.left)+'px';tip.style.top=(r.bottom+8)+'px'}});
+  document.addEventListener('focusout',function(){tip.style.opacity=0});
+  document.querySelectorAll('[data-pillset]').forEach(function(set){
+    var name=set.getAttribute('data-pillset');
+    set.querySelectorAll('.tab').forEach(function(p){p.addEventListener('click',function(){
+      set.querySelectorAll('.tab').forEach(function(q){q.setAttribute('aria-pressed',q===p?'true':'false')});
+      document.querySelectorAll('[data-switch="'+name+'"]').forEach(function(b){
+        b.classList.toggle('hidden', b.getAttribute('data-value')!==p.getAttribute('data-value'))});
+    })});
+  });
+  document.querySelectorAll('svg.netmap').forEach(function(svg){
+    svg.querySelectorAll('.node').forEach(function(n){
+      function on(){var id=n.getAttribute('data-node');svg.classList.add('focus');
+        svg.querySelectorAll('.edge,.badge').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-a')===id||e.getAttribute('data-b')===id)})}
+      function off(){svg.classList.remove('focus')}
+      n.addEventListener('mouseenter',on);n.addEventListener('focus',on);n.addEventListener('mouseleave',off);n.addEventListener('blur',off);
+    });
+  });
+  document.querySelectorAll('.pairrow').forEach(function(row){
+    var svg=row.closest('.viz-row')&&row.closest('.viz-row').querySelector('svg.netmap'); if(!svg) return;
+    function on(){var a=row.getAttribute('data-a'),b=row.getAttribute('data-b');svg.classList.add('focus');
+      svg.querySelectorAll('.edge,.badge').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-a')===a&&e.getAttribute('data-b')===b)})}
+    function off(){svg.classList.remove('focus')}
+    row.addEventListener('mouseenter',on);row.addEventListener('focus',on);row.addEventListener('mouseleave',off);row.addEventListener('blur',off);
+  });
+  document.querySelectorAll('[data-table-toggle]').forEach(function(btn){btn.addEventListener('click',function(){
+    var t=document.getElementById(btn.getAttribute('data-table-toggle'));var on=t.classList.toggle('hidden');
+    btn.textContent=on?'Show table':'Hide table'})});
+  var rail=document.querySelector('nav.pagenav');if(!rail)return;
+  var links=[].slice.call(rail.querySelectorAll('a[href^="#"]')),items=links.map(function(a){
+    return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))}}).filter(function(x){return x.el});
+  // links that switch a tab (data-view) are handled by the page's own tab script; the rest scroll here, which also
+  // works inside the bundle's srcdoc frames where a plain #hash would navigate the frame away
+  var pin=null;
+  rail.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;
+    pin=items.filter(function(x){return x.a===a})[0]||null;if(a.hasAttribute('data-view'))return;
+    e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+  // a section near the page bottom cannot reach the line below, so the entry clicked stays current until the reader scrolls
+  ['wheel','touchstart','keydown'].forEach(function(k){window.addEventListener(k,function(){pin=null},{passive:true})});
+  var jump=document.querySelector('.pagejump select');
+  if(jump)jump.addEventListener('change',function(){var a=rail.querySelector('a[href="#'+jump.value+'"]');if(a)a.click();jump.value=''});
+  // the current section is the last one whose top has passed 30% of the viewport; hidden tabs have no boxes and are skipped
+  function spy(){var cut=innerHeight*0.3,cur=pin&&pin.el.getClientRects().length?pin:null;
+    if(!cur)items.forEach(function(x){if(x.el.getClientRects().length&&x.el.getBoundingClientRect().top<=cut)cur=x});
+    links.forEach(function(a){a.removeAttribute('aria-current')});if(!cur)return;
+    cur.a.setAttribute('aria-current','location');
+    var r=rail.getBoundingClientRect(),l=cur.a.getBoundingClientRect();
+    if(l.top<r.top||l.bottom>r.bottom)rail.scrollTop+=l.top-r.top-r.height/3}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(spy,{rootMargin:'0px 0px -70% 0px'});items.forEach(function(x){io.observe(x.el)})}
+  document.querySelectorAll('.tabs .tab').forEach(function(t){t.addEventListener('click',function(){setTimeout(spy,300)})});
+  window.addEventListener('load',spy);
+})();
+</script></body></html>
