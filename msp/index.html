@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Barry sample report · Managed IT services</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="An anonymized sample of a Barry workforce intelligence report."><style>
+:root{--bg:#f7f6f2;--fg:#1f1d1a;--line:#d9d4c8;--accent:#8a3b2a;--ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden}
+header.bundle{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.bundle .name{font-weight:600;font-size:14px;margin-right:6px}
+header.bundle .name small{font-weight:400;font-size:12px;opacity:.7;margin-left:6px}
+header.bundle nav{display:flex;gap:4px;flex-wrap:wrap}
+header.bundle button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);cursor:pointer}
+header.bundle button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+iframe.page{display:block;width:100%;border:0;height:calc(100vh - var(--head,49px));height:calc(100dvh - var(--head,49px))}
+iframe.page[hidden]{display:none}
+</style></head><body><header class="bundle"><span class="name">Barry sample report <small>Managed IT services · anonymized data</small></span><nav><button type="button" data-page="index.html" aria-pressed="false">Briefing</button><button type="button" data-page="service-rhythm.html" aria-pressed="false">Service rhythm</button><button type="button" data-page="capacity.html" aria-pressed="false">Capacity</button><button type="button" data-page="technology-ai.html" aria-pressed="false">Technology &amp; AI</button><button type="button" data-page="automation.html" aria-pressed="false">Process discovery</button></nav></header><iframe class="page" data-page="index.html" title="Briefing" src="p/index.html" hidden></iframe><iframe class="page" data-page="service-rhythm.html" title="Service rhythm" src="p/service-rhythm.html" hidden></iframe><iframe class="page" data-page="capacity.html" title="Capacity" src="p/capacity.html" hidden></iframe><iframe class="page" data-page="technology-ai.html" title="Technology &amp; AI" src="p/technology-ai.html" hidden></iframe><iframe class="page" data-page="automation.html" title="Process discovery" src="p/automation.html" hidden></iframe><script>
+(function(){
+  var frames={},buttons={};
+  document.querySelectorAll('iframe.page').forEach(function(f){frames[f.dataset.page]=f});
+  document.querySelectorAll('header.bundle button').forEach(function(b){buttons[b.dataset.page]=b;b.addEventListener('click',function(){show(b.dataset.page)})});
+  function show(key,hash){if(!frames[key])return;Object.keys(frames).forEach(function(k){frames[k].hidden=(k!==key);buttons[k].setAttribute('aria-pressed',k===key?'true':'false')});
+    try{location.hash=key.replace('.html','')}catch(e){}
+    if(hash){try{var w=frames[key].contentWindow;if(w.location.hash===hash){w.dispatchEvent(new Event('hashchange'))}else{w.location.hash=hash}}catch(e){}}}
+  window.addEventListener('message',function(e){var d=e.data||{};if(d.type==='nav'&&frames[d.page])show(d.page,d.hash)});
+  // frames fill the window below the header, whose height changes when its buttons wrap
+  var head=document.querySelector('header.bundle');
+  function fit(){document.documentElement.style.setProperty('--head',head.offsetHeight+'px')}
+  fit();window.addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(head);
+  var h=(location.hash||'').replace('#','');var start=h?h+'.html':'index.html';show(frames[start]?start:'index.html');
+})();
+</script></body></html>
